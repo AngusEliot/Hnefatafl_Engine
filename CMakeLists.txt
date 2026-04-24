@@ -1,11 +1,11 @@
 cmake_minimum_required(VERSION 4.2)
-project(Hnefatafl)
+project(Hnefatafl_Current)
 
 set(CMAKE_CXX_STANDARD 26)
 set(GCC_COVERAGE_COMPILE_FLAGS "-mbmi2 -march=native")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${GCC_COVERAGE_COMPILE_FLAGS}" )
 
-add_executable(Hnefatafl mainfile.cpp
+add_executable(Hnefatafl_Current
         timer.h
         pext.h
         types.h
@@ -17,4 +17,5 @@ add_executable(Hnefatafl mainfile.cpp
         movegen.cpp
         movegen.h
         vectorpext.cpp
-        engine.h)
+        mainfile.cpp
+        mainfile.cpp)
