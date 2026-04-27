@@ -11,7 +11,7 @@
 //#include <random>
 #include "pext.h"
 #include <immintrin.h>
-#include <type_traits>
+
 #include <vector>
 
 //constexpr sdim<board,11> gen_h_masks();
