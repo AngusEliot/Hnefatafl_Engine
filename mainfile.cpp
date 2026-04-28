@@ -1,32 +1,9 @@
 #include <iostream>
-//#include "types.h"
+#include "types.h"
 #include "movegen.h"
 #include "io.h"
-//#include "zobrist.h"
-//#include "makeunmake.h"
-//#include "engine.h"
-#include <bitset>
 #include "timer.h"
-//#include "magic.h"
-//#include <random>
-#include "pext.h"
-#include <immintrin.h>
-
 #include <vector>
-
-//constexpr sdim<board,11> gen_h_masks();
-// float GetRandomFloat(float b,float t)
-// {
-// 	std::random_device rd;
-// 	std::mt19937 gen(rd());
-// 	std::uniform_real_distribution<float> dis(b, t); // in the range [-1000.0, 1000.0)
-// 	// randFloat will be different each invocation
-// 	auto randFloat = dis(gen);
-// 	return randFloat;
-// }
-
-
-
 
 //game object that stores the top level info, like timer, player names etc
 //gameboard object, which is all anyone needs to see to be able to play
@@ -43,7 +20,6 @@ int main()
 
 
 	//std::cout << __builtin_ctzll(e) << std::endl;
-	init_pext_tables();
 	//init_vec_pext_tables();
 	// auto PEXT_H_ARRAY{r_gen_pext_array(horizontal)};
 	//
@@ -61,13 +37,6 @@ int main()
 	//t.reset();
 
 	//t.reset();
-	t.reset();
-	for (int x{0};x<100000;x++) auto moves{how_i_want_it_to_work(b)};
-	std::cout << t.elapsed()/100000 << '\n';
-
-	t.reset();
-	for (int x{0};x<100000;x++) auto moves{allmovesgen(b)};
-	std::cout << t.elapsed()/100000 << '\n';
 	//std::cout << moves3[0].start<<'\n';
 	//board a{0b10101,0b00110};
 	//std::cout << std::bitset<64>{a.b1} << std::bitset<64>{a.b2} << '\n';

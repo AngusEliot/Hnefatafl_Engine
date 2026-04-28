@@ -4,7 +4,6 @@
 //#include "io.h"
 //#include <iostream>
 
-
 inline static int ctzl(const board&b) {
     if (b.b2==0) { //if lower load is empty, just look at b1
         if (b.b1==0) return -1; //prevents undefined behaviour

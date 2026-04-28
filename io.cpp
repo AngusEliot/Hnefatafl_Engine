@@ -8,15 +8,10 @@
 
 // constexpr sdim<char, 11> COORDLETS{ 'a','b','c','d','e','f','g','h','i','j','k' };
 void binoutput(const board c) {
-	const std::bitset<64> bo1{ c.b1 };
-	const std::bitset<64> bo2{ c.b2 };
-	const std::string s1{ bo1.to_string() };
-	const std::string s2{ bo2.to_string() };
-	const std::string full{ s1 + s2 };
-	for (int i = 0; i < 121; i += 11) {
-		std::cout << full.substr(i, 11) << '\n';
+	for (int square{0};square<121; square++) {
+		std::cout << ((square < 64 ? c.b1 : c.b2) & PIECE_MASKS[square]);
+		if ((square+1)%11==0) std::cout << '\n';
 	}
-	std::cout << '\n';
 }
 
 
@@ -39,7 +34,6 @@ void humanout(gameboard b) {
 		if (((square < 64) ? b.boards[kng].b1 : b.boards[kng].b2) & PIECE_MASKS[square]) {
 			piece = " K ";
 		}
-
 		if (piece==" ") {
 			piece = " . ";
 		}

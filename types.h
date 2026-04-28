@@ -23,9 +23,6 @@ using mdim = std::array<std::array<T, Col>, Row>;
 template <typename T, std::size_t length>
 using sdim = std::array<T, length>;
 
-template <typename T>
-using sdimvec = std::vector<T>;
-
 
 using uchar = unsigned char;
 
