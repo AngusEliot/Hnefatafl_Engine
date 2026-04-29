@@ -18,4 +18,6 @@ add_executable(Hnefatafl_Current
         movegen.h
         vectorpext.cpp
         mainfile.cpp
-        engine.h)
+        engine.h
+        tt.cpp
+        tt.h)

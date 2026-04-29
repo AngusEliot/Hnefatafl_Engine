@@ -52,6 +52,7 @@ struct move {
 	int start{}, end{};
 };
 
+
 // struct newmove {
 // 	char start{ 121 }, end{ 121 };
 
