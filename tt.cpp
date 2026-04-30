@@ -1,8 +1,37 @@
 //
 // Created by anguse on 29/04/2026.
 //
+#include "tt.h"
+#include "types.h"
 
 
+static int ctzl(const board&b) {
+    if (b.b2==0) { //if lower load is empty, just look at b1
+        if (b.b1==0) return -1; //prevents undefined behaviour
+        return 63-__builtin_ctzl(b.b1);
+    }
+    return 127-__builtin_ctzl(b.b2); //ctzl counts from the right, so i have to do 127/63 - ctzl
+}
+
+ulln gen_full_hash(const gameboard &b) {
+    ulln hash{0};
+    board target{b.boards[blk]}; //start with black
+    while (target.b1|target.b2) { //uses ctzl method to find each piece, then add them into the hash
+        const int square{ctzl(target)};
+        hash^=Z_PIECE_HASHES[blk][square];
+        (square<64?target.b1:target.b2)^=PIECE_MASKS[square]; //remove lsb
+    }
+    target=b.boards[wht]; //change target to white
+    while (target.b1|target.b2) {
+        const int square{ctzl(target)};
+        hash^=Z_PIECE_HASHES[wht][square];
+        (square<64?target.b1:target.b2)^=PIECE_MASKS[square];
+    }
+    //king is handeled seperately, because kingpos exists and there is only one king
+    hash^=Z_PIECE_HASHES[kng][b.kingpos];
+    hash^=b.turn*Z_TURN_HASH; //if turn is 0, do not add the
+    return hash;
+}
 
 //121 numbers for each piece set
 //+1 for turn

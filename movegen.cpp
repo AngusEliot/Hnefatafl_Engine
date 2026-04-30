@@ -4,13 +4,14 @@
 //#include "io.h"
 //#include <iostream>
 
-inline static int ctzl(const board&b) {
+static int ctzl(const board&b) {
     if (b.b2==0) { //if lower load is empty, just look at b1
         if (b.b1==0) return -1; //prevents undefined behaviour
         return 63-__builtin_ctzl(b.b1);
     }
     return 127-__builtin_ctzl(b.b2); //ctzl counts from the right, so i have to do 127/63 - ctzl
 }
+
 static void gen_king_moves(const gameboard&b,std::vector<move>&list) { //the king has different rules for movegen, so seperate function
     const int square{b.kingpos};
     const board comp{b.boards[blk]|b.boards[wht]};

@@ -8,27 +8,25 @@
 
 
 struct tt_entry {
-	ulln hash{};//64 bits
-	float score{}; //32 bits
-
-	unsigned flags{}; //last bit is 'used', second two last bits are node type. the rest is depth
-	//short depth
-	//bool used
-	//uchar type
+	ulln hash{};//the hash of the position
+	float score{}; //the score
+	short depth{}; //the depth of the ID search that did this
+	bool used{false}; //whether this score has been used in a lookup
+	uchar type{}; //the type of node, exact, alpha, beta
 
 	//use pext and pdep here?
-	tt_entry(ulln h,float) {
-
+	tt_entry(const ulln h, const float s, const int d, const uchar t) {
+		hash=h;
+		score=s;
+		depth=static_cast<short>(d);
+		type=t;
 	}
 
-
-	//depth,used,and score can all be in 8 bits
-	//the aim is to have a 16 byte entry and potentially bucket them?
 };
 
 
 
-ulln gen_full_hash(gameboard&b);
+ulln gen_full_hash(const gameboard&b);
 tt_entry lookup();
 void store();
 

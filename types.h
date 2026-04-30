@@ -155,11 +155,9 @@ bool operator==(const board &a, const ulln& b);
 
 
 struct gameboard {
-	sdim<board, 4> boards;
+	sdim<board, 4> boards; //black,white,king,kingsquare
 	bool turn{ 0 };
 	int kingpos{ 60 };
-	//stack putback{};
-	//move bestmove{};
 	ulln hash{ 0 };
 
 
