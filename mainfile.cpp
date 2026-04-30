@@ -8,7 +8,7 @@
 //game object that stores the top level info, like timer, player names etc
 //gameboard object, which is all anyone needs to see to be able to play
 //engine object, which basically just picks moves (maybe no need for this to be a class?)
-
+#include "tt.h"
 
 
 int main()
@@ -25,16 +25,20 @@ int main()
 	//
 	//
 
-	Timer t;
-	gameboard b;
-	humanout(b);
-	t.reset();
+	//Timer t;
+	//gameboard b;
+	//humanout(b);
+	//t.reset();
 	// auto moves1{mgen_type_2(b)}; //returns bitboards
 	// std::cout <<"bitboards    "<< t.elapsed() << '\n';
 	// t.reset();
 	// auto moves2{how_i_want_it_to_work(b)}; //returns a vecotor of moves from pext
 	// std::cout <<"pext to vect "<< t.elapsed() << '\n';
 	//t.reset();
+	std::vector<int> testarr;
+	testarr.reserve(5);
+	testarr[4]=1;
+	std::cout << testarr[4];
 
 	//t.reset();
 	//std::cout << moves3[0].start<<'\n';

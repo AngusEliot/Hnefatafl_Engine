@@ -7,28 +7,34 @@
 #include "types.h"
 
 
+
+
 struct tt_entry {
 	ulln hash{};//the hash of the position
 	float score{}; //the score
-	short depth{}; //the depth of the ID search that did this
+	short depth{}; //the depth of the ID search that got that result
 	bool used{false}; //whether this score has been used in a lookup
 	uchar type{}; //the type of node, exact, alpha, beta
 
 	//use pext and pdep here?
-	tt_entry(const ulln h, const float s, const int d, const uchar t) {
-		hash=h;
-		score=s;
-		depth=static_cast<short>(d);
-		type=t;
-	}
+	tt_entry(const ulln h, const float s, const int d, const uchar t);
 
 };
+
+
+extern std::vector<tt_entry> t_table;
+
+
+
+
+
 
 
 
 ulln gen_full_hash(const gameboard&b);
 tt_entry lookup();
-void store();
+void store(tt_entry t);
+
 
 
 

@@ -5,6 +5,19 @@
 #include "types.h"
 
 
+std::vector<tt_entry> t_table; //the actual table
+
+
+
+tt_entry::tt_entry(const ulln h, const float s, const int d, const uchar t) {
+    hash=h;
+    score=s;
+    depth=static_cast<short>(d);
+    type=t;
+}
+
+
+
 static int ctzl(const board&b) {
     if (b.b2==0) { //if lower load is empty, just look at b1
         if (b.b1==0) return -1; //prevents undefined behaviour
@@ -33,6 +46,25 @@ ulln gen_full_hash(const gameboard &b) {
     return hash;
 }
 
+void store(const tt_entry t) {
+    int h_ind=t.hash%t_table.capacity();
+    tt_entry c_entry=t_table[h_ind];
+    if (!c_entry.used or c_entry.depth<t.depth) { //replace if not used, or if the current entry is less depth
+        t_table[h_ind]=t;
+    }
+}
+
+
+
+void prepare_t_table(int finalsize) {
+    t_table.reserve(finalsize/sizeof(tt_entry));
+}
+
+void reset_t_table() {
+    for (int i{0};i<t_table.capacity();i++) {
+        t_table[i].used=false;
+    }
+}
 //121 numbers for each piece set
 //+1 for turn
 //therefore 364 random numbers

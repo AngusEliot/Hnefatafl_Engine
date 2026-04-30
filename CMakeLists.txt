@@ -7,17 +7,14 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${GCC_COVERAGE_COMPILE_FLAGS}" )
 
 add_executable(Hnefatafl_Current
         timer.h
-        pext.h
         types.h
-        pext.cpp
         io.cpp
         io.h
-        dump.cpp
         types.cpp
         movegen.cpp
         movegen.h
-        vectorpext.cpp
         mainfile.cpp
         engine.h
         tt.cpp
-        tt.h)
+        tt.h
+        search.cpp)
