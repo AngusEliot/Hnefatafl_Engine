@@ -17,4 +17,5 @@ add_executable(Hnefatafl_Current
         engine.h
         tt.cpp
         tt.h
-        search.cpp)
+        search.cpp
+        makeunmake.cpp)

@@ -14,6 +14,10 @@
 int main()
 {
 
+	board a{0b000101,0b00000000000000000000000000000000000000000000000000000000000000010};
+	board b{0b010101,0b00000000000000000000000000000000000000000000000000000000000000001};
+	a|=b;
+	std::cout << std::bitset<64>{a.b1}<< ' ' <<std::bitset<64>{a.b2};
 
 
 
@@ -35,10 +39,7 @@ int main()
 	// auto moves2{how_i_want_it_to_work(b)}; //returns a vecotor of moves from pext
 	// std::cout <<"pext to vect "<< t.elapsed() << '\n';
 	//t.reset();
-	std::vector<int> testarr;
-	testarr.reserve(5);
-	testarr[4]=1;
-	std::cout << testarr[4];
+
 
 	//t.reset();
 	//std::cout << moves3[0].start<<'\n';

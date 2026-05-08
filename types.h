@@ -90,11 +90,11 @@ struct board {
 
 
 board operator|(const board& a, const board& b);
-board operator&(const board& a, const board& b);
+board operator&(const board& lhs, const board& rhs);
 bool operator==(const board& a, const board& b);
 bool operator==(const board &a, const int& b);
 bool operator==(const board &a, const ulln& b);
-
+board& operator|=(board& lhs, const board& rhs);
 
 
 
