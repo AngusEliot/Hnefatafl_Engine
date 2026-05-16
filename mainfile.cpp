@@ -14,10 +14,7 @@
 int main()
 {
 
-	board a{0b000101,0b00000000000000000000000000000000000000000000000000000000000000010};
-	board b{0b010101,0b00000000000000000000000000000000000000000000000000000000000000001};
-	a|=b;
-	std::cout << std::bitset<64>{a.b1}<< ' ' <<std::bitset<64>{a.b2};
+
 
 
 
@@ -29,15 +26,38 @@ int main()
 	//
 	//
 
-	//Timer t;
-	//gameboard b;
-	//humanout(b);
-	//t.reset();
-	// auto moves1{mgen_type_2(b)}; //returns bitboards
-	// std::cout <<"bitboards    "<< t.elapsed() << '\n';
-	// t.reset();
-	// auto moves2{how_i_want_it_to_work(b)}; //returns a vecotor of moves from pext
-	// std::cout <<"pext to vect "<< t.elapsed() << '\n';
+	Timer t;
+	gameboard b;
+	humanout(b);
+
+
+
+	auto moves2{lessbranch(b)};
+	t.reset();
+	auto moves4{lessbranch(b)};
+	auto t2{t.elapsed()};
+
+
+	auto moves{allmovesgen(b)};
+	t.reset();
+	auto moves3{allmovesgen(b)};
+	auto t1{t.elapsed()};
+
+
+
+
+
+
+
+	std::cout <<"allmovesgen: "<< t1 << " lessbranch: " << t2;
+
+
+
+
+
+
+
+
 	//t.reset();
 
 

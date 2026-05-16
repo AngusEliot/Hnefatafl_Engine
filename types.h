@@ -75,16 +75,11 @@ struct board {
 	board operator-() const {
 		return board {~b1,(~b2)+1};
 	}
-	board& operator^=(const board& b) {
-		b1^=b.b1;
-		b2^=b.b2;
 
-		if (b.b2==0) {
-
-		}
-
-		return *this;
+	explicit operator bool() const {
+		return b1|b2;
 	}
+
 	//friend board operator==
 };
 
@@ -96,6 +91,9 @@ bool operator==(const board &a, const int& b);
 bool operator==(const board &a, const ulln& b);
 board& operator|=(board& lhs, const board& rhs);
 
+board operator^(const board& lhs, const board& rhs);
+
+board& operator^=(board& lhs, const board& rhs);
 
 
 // // board operator+(const board& a, const board& b);
@@ -182,6 +180,18 @@ constexpr sdim<ulln,121>gen_piece_masks() {
 }
 
 inline constexpr sdim<ulln, 121> PIECE_MASKS{gen_piece_masks()};
+
+
+constexpr sdim<board,121>gen_big_piece_masks() {
+	sdim<board,121> masks{};
+	for (int pos{0};pos<121;pos++) {
+		if (pos<64) masks[pos]=board{1ULL<<(63-pos),0};
+		else masks[pos]=board{0,1ULL<<(127-pos)};
+	}
+	return masks;
+}
+
+inline constexpr sdim<board, 121> BIG_PIECE_MASKS{gen_big_piece_masks()};
 
 #endif
 
