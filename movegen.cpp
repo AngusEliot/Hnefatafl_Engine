@@ -1,6 +1,6 @@
-#include "types.h"
-#include <vector>
 #include <popcntintrin.h>
+#include <vector>
+#include "types.h"
 //#include "io.h"
 //#include <iostream>
 
