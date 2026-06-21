@@ -9,7 +9,8 @@
 // constexpr sdim<char, 11> COORDLETS{ 'a','b','c','d','e','f','g','h','i','j','k' };
 void binoutput(const board c) {
 	for (int square{0};square<121; square++) {
-		std::cout << ((square < 64 ? c.b1 : c.b2) & PIECE_MASKS[square]);
+		//std::cout << (c & BIG_PIECE_MASKS[square])>0ULL;
+		std::cout << (((square < 64 ? c.b1 : c.b2) & PIECE_MASKS[square])>0);
 		if ((square+1)%11==0) std::cout << '\n';
 	}
 }

@@ -17,7 +17,7 @@ struct tt_entry {
 	uchar type{}; //the type of node, exact, alpha, beta
 
 	//use pext and pdep here?
-	tt_entry(const ulln h, const float s, const int d, const uchar t);
+	tt_entry(ulln h, float s, int d, uchar t);
 
 };
 

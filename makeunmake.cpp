@@ -6,14 +6,16 @@
 void makemove(gameboard& b,move m) {
     board&target{b.boards[b.turn]}; //if its 0 its black if its 1 its white
     if (b.kingpos==m.start) target=b.boards[kng];
-    (m.start < 64 ? target.b1 : target.b2) ^= PIECE_MASKS[m.start]; //remove from start
-    (m.end < 64 ? target.b1 : target.b2) ^= PIECE_MASKS[m.end]; //put at end
+    target^=BIG_PIECE_MASKS[m.start];
+    target^=BIG_PIECE_MASKS[m.end];
+
 
 
     b.flipturn();
 }
 
 void unmakemove(gameboard& b,move m) {
+    b.flipturn();
     board&target{b.boards[b.turn]}; //if its 0 its black if its 1 its white
     if (b.kingpos==m.start) target=b.boards[kng];
 }

@@ -30,29 +30,7 @@ int main()
 	gameboard b;
 	humanout(b);
 
-
-
-	auto moves2{lessbranch(b)};
-	t.reset();
-	auto moves4{lessbranch(b)};
-	auto t2{t.elapsed()};
-
-
-	auto moves{allmovesgen(b)};
-	t.reset();
-	auto moves3{allmovesgen(b)};
-	auto t1{t.elapsed()};
-
-
-
-
-
-
-
-	std::cout <<"allmovesgen: "<< t1 << " lessbranch: " << t2;
-
-
-
+	
 
 
 

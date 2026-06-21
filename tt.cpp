@@ -21,9 +21,9 @@ tt_entry::tt_entry(const ulln h, const float s, const int d, const uchar t) {
 static int ctzl(const board&b) {
     if (b.b2==0) { //if lower load is empty, just look at b1
         if (b.b1==0) return -1; //prevents undefined behaviour
-        return 63-__builtin_ctzl(b.b1);
+        return 63-__builtin_ctzll(b.b1);
     }
-    return 127-__builtin_ctzl(b.b2); //ctzl counts from the right, so i have to do 127/63 - ctzl
+    return 127-__builtin_ctzll(b.b2); //ctzl counts from the right, so i have to do 127/63 - ctzl
 }
 
 ulln gen_full_hash(const gameboard &b) {

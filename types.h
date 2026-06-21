@@ -41,16 +41,33 @@ enum ptype : short {
 	ksq
 };
 
+
+enum direction {
+	up,down,left,right
+};
+
 /*---STRUCTS---*/
 
 
 
+struct newmove {
+	int start{};
+	int end{};
+	uchar caps{}; //bit 1 is upp, bit 2 is down, bit 3 is left, bit 4 is right
 
+	[[nodiscard]] bool capture(const int direction) const {
+		return caps&(1<<direction);
+	}
+};
 
 
 struct move {
 	int start{}, end{};
 };
+//need 0 to 120 on both start and end --> 7 bits
+//need 4 bits, one for up,down,left and right captures
+//2 bytes, one each for start and end
+
 
 
 // struct newmove {

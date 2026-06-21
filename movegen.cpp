@@ -2,14 +2,18 @@
 #include <vector>
 #include "types.h"
 //#include "io.h"
-//#include <iostream>
+#include <iostream>
+
+#include "io.h"
 
 static int ctzl(const board&b) {
+
     if (b.b2==0) { //if lower load is empty, just look at b1
+
         if (b.b1==0) return -1; //prevents undefined behaviour
-        return 63-__builtin_ctzl(b.b1);
+        return 63-__builtin_ctzll(b.b1);
     }
-    return 127-__builtin_ctzl(b.b2); //ctzl counts from the right, so i have to do 127/63 - ctzl
+    return 127-__builtin_ctzll(b.b2); //ctzl counts from the right, so i have to do 127/63 - ctzl
 }
 
 static void gen_king_moves(const gameboard&b,std::vector<move>&list) { //the king has different rules for movegen, so seperate function
@@ -103,6 +107,36 @@ std::vector<move> lessbranch(const gameboard&b) {
     return list;
 
 }
+
+uchar takesonmove(const gameboard&b, int to) {
+    uchar flags=0;
+    const board&teammate{b.boards[b.turn]}; //if its 0 its black if its 1 its white
+    const board&enemy{b.boards[1-b.turn]};
+    const int nearest{ 11 * (to / 11) };
+    if (((to-22)>-1) && (enemy&BIG_PIECE_MASKS[to-11]) && (teammate&BIG_PIECE_MASKS[to-22])) {
+        flags|=(1<<up);
+    }
+    if (((to+22)<121) && (enemy&BIG_PIECE_MASKS[to+11]) && (teammate&BIG_PIECE_MASKS[to+22])) {
+        flags|=(1<<down);
+    }
+    if (((to-2)>nearest -1) && (enemy&BIG_PIECE_MASKS[to-1]) && (teammate&BIG_PIECE_MASKS[to-2])) {
+        flags|=(1<<left);
+    }
+    if (((to+2)<nearest+11) && (enemy&BIG_PIECE_MASKS[to+1]) && (teammate&BIG_PIECE_MASKS[to+2])) {
+        flags|=(1<<right);
+    }
+    return flags;
+
+}
+
+void applytakes(gameboard&b,const newmove m) {
+    board&enemy{b.boards[1-b.turn]};
+    if (m.capture(up)) enemy^=BIG_PIECE_MASKS[m.start-11];
+    if (m.capture(down)) enemy^=BIG_PIECE_MASKS[m.start+11];
+    if (m.capture(left)) enemy^=BIG_PIECE_MASKS[m.start-1];
+    if (m.capture(right)) enemy^=BIG_PIECE_MASKS[m.start+1];
+}
+
 
 std::vector<move> nobreak(const gameboard& b) {
     std::vector<move> list{};

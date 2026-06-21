@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 26)
 set(GCC_COVERAGE_COMPILE_FLAGS "-mbmi2 -march=native")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${GCC_COVERAGE_COMPILE_FLAGS}" )
 
-include_directories(/usr/lib/clang/22/include)
+
 
 add_executable(Hnefatafl_Current
         timer.h
@@ -20,4 +20,6 @@ add_executable(Hnefatafl_Current
         tt.cpp
         tt.h
         search.cpp
-        makeunmake.cpp)
+        makeunmake.cpp
+        eval.cpp
+        eval.h)
