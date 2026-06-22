@@ -31,7 +31,7 @@ extern std::vector<tt_entry> t_table;
 
 
 
-ulln gen_full_hash(const gameboard&b);
+ulln gen_full_hash(board b,board w, int kpos, bool turn);
 tt_entry lookup();
 void store(tt_entry t);
 

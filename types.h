@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "tt.h"
 
 
 /*---TYPE ALIASES---*/
@@ -50,23 +51,43 @@ enum direction {
 
 
 
-struct newmove {
-	int start{};
-	int end{};
-	uchar caps{}; //bit 1 is upp, bit 2 is down, bit 3 is left, bit 4 is right
+// struct move {
+// 	int start{};
+// 	int end{};
+// 	//uchar caps{}; //bit 1 is upp, bit 2 is down, bit 3 is left, bit 4 is right
+// 	// bool up{};
+// 	// bool down{};
+// 	// bool left{};
+// 	// bool right{};
+// 	std::array<bool,4>caps{};
+//
+// 	// [[nodiscard]] bool capture(const int direction) const {
+// 	// 	return caps&(1<<direction);
+// 	// }
+// };
+
+struct move {
+	uchar start{};
+	uchar end{};
+	uchar caps{};
+
+
+	move(const int s, const int e, const uchar c) {
+		start=static_cast<uchar>(s);
+		end=static_cast<uchar>(e);
+		caps=c;
+	}
+
 
 	[[nodiscard]] bool capture(const int direction) const {
 		return caps&(1<<direction);
 	}
 };
 
+// struct move {
+// 	int start{}, end{};
+// };
 
-struct move {
-	int start{}, end{};
-};
-//need 0 to 120 on both start and end --> 7 bits
-//need 4 bits, one for up,down,left and right captures
-//2 bytes, one each for start and end
 
 
 
@@ -113,72 +134,32 @@ board operator^(const board& lhs, const board& rhs);
 board& operator^=(board& lhs, const board& rhs);
 
 
-// // board operator+(const board& a, const board& b);
-// // board operator>>(const board& a,const short& shift);
-// // board operator<<(const board& a, const short& shift);
-// // board operator&(const board& a, const board& b);
-
-// // template <typename E>
-// // bool operator==(const board& a, const E& b);
-
-// // board operator*(const board& a, const board& b);
-// // //operator+
-// // add lower halves
-// // if your result is lower that what you started with, add a 1 to the upper half. you would know if there is an overflow
-// // then add the upper halves
-// //
-
-// //operator>>
-
-// //operator*
-
-
-
-// //operator<<
 
 
 
 
 
 
-
-
-
-
-// struct zobrecord {
-// 	float score{};
-// 	short depth{};
-// 	uchar type{};
-// 	bool ancient{};
-// };
-
-
-
-
-
-
-// struct stack {
-// 	sdim<board, 6> st;
-// 	char top{ -1 };
-
-// 	void push(board putback);
-
-// 	board pop();
-
-// 	void wipe();
-// };
 
 
 struct gameboard {
-	sdim<board, 4> boards; //black,white,king,kingsquare
-	bool turn{ 0 };
+	sdim<board, 4> boards{{
+			{ 0x1F00800040180380,0xE00C010000807C00 },
+			{ 0x000000000200E036,0x0380200000000000 },
+			{ 0x0000000000000008,0x0000000000000000 },
+			{ 0x8020000000000008,0x0000000000020080 },
+	}}; //black,white,king,kingsquare
+
+	bool turn{ false };
 	int kingpos{ 60 };
-	ulln hash{ 0 };
+	ulln hash{ gen_full_hash(boards[blk],boards[wht],kingpos,turn) };
 
 
-	gameboard();
+	void flipturn() {
+		turn = 1 - turn;
+		hash^=turn*Z_TURN_HASH;
+	}
 
-	void flipturn();
 };
 
 
@@ -211,13 +192,6 @@ constexpr sdim<board,121>gen_big_piece_masks() {
 inline constexpr sdim<board, 121> BIG_PIECE_MASKS{gen_big_piece_masks()};
 
 #endif
-
-
-
-
-
-// //unsigned short move
-// //start would be first 8 bits, end would be sencond 8 bits
 
 
 #endif //HNEFATAFL_TYPES_H

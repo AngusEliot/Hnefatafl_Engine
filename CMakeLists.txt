@@ -22,4 +22,6 @@ add_executable(Hnefatafl_Current
         search.cpp
         makeunmake.cpp
         eval.cpp
-        eval.h)
+        eval.h
+        unused/othermovegen.cpp
+        unused/dump.cpp)

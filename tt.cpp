@@ -26,23 +26,21 @@ static int ctzl(const board&b) {
     return 127-__builtin_ctzll(b.b2); //ctzl counts from the right, so i have to do 127/63 - ctzl
 }
 
-ulln gen_full_hash(const gameboard &b) {
+ulln gen_full_hash(board b,board w, const int kpos, const bool turn) {
     ulln hash{0};
-    board target{b.boards[blk]}; //start with black
-    while (target.b1|target.b2) { //uses ctzl method to find each piece, then add them into the hash
-        const int square{ctzl(target)};
+    while (b) { //uses ctzl method to find each piece, then add them into the hash
+        const int square{ctzl(b)};
         hash^=Z_PIECE_HASHES[blk][square];
-        (square<64?target.b1:target.b2)^=PIECE_MASKS[square]; //remove lsb
+        b^=BIG_PIECE_MASKS[square]; //remove lsb
     }
-    target=b.boards[wht]; //change target to white
-    while (target.b1|target.b2) {
-        const int square{ctzl(target)};
+    while (w) {
+        const int square{ctzl(w)};
         hash^=Z_PIECE_HASHES[wht][square];
-        (square<64?target.b1:target.b2)^=PIECE_MASKS[square];
+        w^=BIG_PIECE_MASKS[square];
     }
     //king is handeled seperately, because kingpos exists and there is only one king
-    hash^=Z_PIECE_HASHES[kng][b.kingpos];
-    hash^=b.turn*Z_TURN_HASH; //if turn is 0, do not add the
+    hash^=Z_PIECE_HASHES[kng][kpos];
+    hash^=turn*Z_TURN_HASH; //if turn is 0, do not add the
     return hash;
 }
 
