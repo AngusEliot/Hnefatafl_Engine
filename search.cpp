@@ -7,23 +7,21 @@
 
 //search
 struct Searcher {
-    move best_at_root{};
+    move best_at_root;
     std::vector<move> pv{};
 };
 
 
-int getmaxindex(std::vector<int>& vec) {
-    int maxv=0;
-    int maxindex=0;
-    for (int m=0; m<vec.size(); m++) {
-        if (vec[m]>maxv) {
-            maxv=vec[m];
-            maxindex=m;
-        }
-    }
-    return maxindex;
-}
 
+
+int getmaxindex(const std::vector<int>& vec) {
+    int i=0;
+    for (int m=0; m<vec.size(); m++) {
+        if (vec[m]>vec[i])
+            i=m;
+    }
+    return i;
+}
 
 
 

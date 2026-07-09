@@ -3,14 +3,13 @@
 #include "types.h"
 //#include "io.h"
 #include "array"
+#include "tt.h"
 #include <iostream>
 
 #include "io.h"
 
 static int ctzl(const board&b) {
-
     if (b.b2==0) { //if lower load is empty, just look at b1
-
         if (b.b1==0) return -1; //prevents undefined behaviour
         return 63-__builtin_ctzll(b.b1);
     }

@@ -8,8 +8,9 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${GCC_COVERAGE_COMPILE_FLAGS}" )
 
 
 add_executable(Hnefatafl_Current
-        timer.h
+        mainfile.cpp
         types.h
+        timer.h
         io.cpp
         io.h
         types.cpp
@@ -24,4 +25,5 @@ add_executable(Hnefatafl_Current
         eval.cpp
         eval.h
         unused/othermovegen.cpp
-        unused/dump.cpp)
+        unused/dump.cpp
+)

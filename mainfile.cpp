@@ -10,7 +10,7 @@
 //engine object, which basically just picks moves (maybe no need for this to be a class?)
 #include <cmath>
 
-#include "tt.h"
+//#include "tt.h"
 
 
 int main()
@@ -178,11 +178,7 @@ To pair with count-leading-zeros, i will use var&-var
 //TODO: make the whole pext gen process constexpr,
 
 
-
-	i mean a merge sort has a time complexity of O(nlogn), and considering
-
-*/
-
+//direction,distance, start
 
 // Created by Angus Eliot on 24/04/2026.
 //
