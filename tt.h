@@ -2,8 +2,7 @@
 // Created by anguse on 29/04/2026.
 //
 
-#ifndef HNEFATAFL_CURRENT_TT_H
-#define HNEFATAFL_CURRENT_TT_H
+#pragma once
 #include "types.h"
 
 
@@ -139,11 +138,3 @@ constexpr mdim<ulln,3,364> Z_PIECE_HASHES{{
 0x829626E3892D95D7}
 }};
 constexpr ulln Z_TURN_HASH{0x63E22C147B9C3403}; //apply when turn is 0.
-
-
-
-
-
-
-
-#endif //HNEFATAFL_CURRENT_TT_H

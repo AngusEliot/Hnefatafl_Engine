@@ -1,5 +1,4 @@
-#ifndef HNEFATAFL_MOVEGEN_H
-#define HNEFATAFL_MOVEGEN_H
+#pragma once
 #include <vector>
 #include "types.h"
 
@@ -7,4 +6,4 @@
 //std::vector<move> lessbranch(const gameboard&b);
 std::vector<move> nobreak(const gameboard& b);
 void applytakes(gameboard&b, move m);
-#endif //HNEFATAFL_MOVEGEN_H
+

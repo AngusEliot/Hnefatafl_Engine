@@ -2,8 +2,7 @@
 // Created by burg on 26/03/2026.
 //
 
-#ifndef HNEFATAFL_TIMER_H
-#define HNEFATAFL_TIMER_H
+#pragma once
 
 #include <chrono>
 
@@ -27,8 +26,3 @@ public:
         return std::chrono::duration_cast<Second>(Clock::now() - m_beg).count();
     }
 };
-
-
-
-
-#endif //HNEFATAFL_TIMER_H

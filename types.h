@@ -1,9 +1,7 @@
 //
 // Created by burg on 26/03/2026.
 //
-
-#ifndef HNEFATAFL_TYPES_H
-#define HNEFATAFL_TYPES_H
+#pragma once
 
 /*---INCLUDES---*/
 
@@ -172,5 +170,3 @@ constexpr sdim<board,121>gen_big_piece_masks() {
 }
 
 inline constexpr sdim<board, 121> BIG_PIECE_MASKS{gen_big_piece_masks()};
-
-#endif //HNEFATAFL_TYPES_H

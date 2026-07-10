@@ -1,9 +1,8 @@
 //
 // Created by anguse on 27/04/2026.
 //
+#pragma once
 
-#ifndef HNEFATAFL_CURRENT_ENGINE_H
-#define HNEFATAFL_CURRENT_ENGINE_H
 
 #include "types.h"
 
@@ -44,4 +43,3 @@ struct Engine {
 
 //ID with TT seems good to me
 
-#endif //HNEFATAFL_CURRENT_ENGINE_H

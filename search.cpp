@@ -1,6 +1,8 @@
 //
 // Created by anguse on 30/04/2026.
 //
+#include <chrono>
+
 #include "movegen.h"
 #include "types.h"
 #include "eval.h"
@@ -27,16 +29,34 @@ int getmaxindex(const std::vector<int>& vec) {
 
 //alpha-beta
 
-std::vector<int> scoremoves() {
+std::vector<int> scoremoves(std::vector<move>& moves) {
 
 }
 
-void IDDFS(gameboard& b, int time) {
+void IDDFS(gameboard& b, auto time) {
+    const auto starttime=std::chrono::high_resolution_clock::now();
+    int depth=0;
+    auto options = nobreak(b);
 
+    while ((std::chrono::high_resolution_clock::now()-starttime)<time) {
+
+        for (move m: options) {
+            //getscore
+        }
+    }
 }
 
+static void pickmove(std::vector<move>& moves, const int i) {
+    int max=i;
+    for (int m=i; m<moves.size(); m++) {
+        if (moves[m].sortscore>moves[max].sortscore)
+            max=m;
+    }
+    std::swap(moves[max], moves[i]);
+}
 
-
+//ideally, sort score integrated with move list, allowing very nice rearrangement (gets faster each time)
+//move generation like a python generator - uses static variables
 
 double Negamax_Alpha_Beta(gameboard&b, int depth, double alpha, double beta) { //removing colour param, i will include it in the eval
     if ((depth == 0) or is_terminal_node(b)) {
@@ -46,10 +66,17 @@ double Negamax_Alpha_Beta(gameboard&b, int depth, double alpha, double beta) { /
     double score=0;
     std::vector<move> allmoves=nobreak(b);
     std::vector<int> sortscores=scoremoves();
-    for (int m=0; m<sortscores.size(); m++) {
+
+    for (int i=0; i<sortscores.size(); i++) {
+
         int bestindex=getmaxindex(sortscores);
+
+
+
         move currentmove=allmoves[bestindex];
         sortscores[bestindex]=0;
+
+
 
 
 
