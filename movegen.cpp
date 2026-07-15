@@ -1,12 +1,11 @@
 #include <popcntintrin.h>
 #include <vector>
 #include "types.h"
-//#include "io.h"
 #include "array"
 #include "tt.h"
 #include <iostream>
-
 #include "io.h"
+
 
 static int ctzl(const board&b) {
     if (b.b2==0) { //if lower load is empty, just look at b1
