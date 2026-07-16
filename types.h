@@ -23,7 +23,8 @@ using sdim = std::array<T, length>;
 
 using uchar = unsigned char;
 
-using ulln = unsigned long long;
+using u64 = unsigned long long;
+
 //using board = __uint128_t;
 
 
@@ -89,8 +90,8 @@ struct move {
 
 
 struct board {
-	ulln b1{};
-	ulln b2{};
+	u64 b1{};
+	u64 b2{};
 
 	bool operator[](const int& square) const;
 	board operator-() const {
@@ -115,11 +116,11 @@ board& operator^=(board& lhs, const board& rhs);
 
 bool operator==(const board& a, const board& b);
 bool operator==(const board &a, const int& b);
-bool operator==(const board &a, const ulln& b);
+bool operator==(const board &a, const u64& b);
 
 bool operator!=(const board &a, const board &b);
 bool operator!=(const board &a, const int &b);
-bool operator!=(const board &a, const ulln &b);
+bool operator!=(const board &a, const u64 &b);
 
 
 
@@ -134,7 +135,7 @@ struct gameboard {
 	sdim<board, 4> boards;
 	bool turn{ false };
 	int kingpos{ 60 };
-	ulln hash;
+	u64 hash;
 
 
 	void flipturn();
@@ -145,8 +146,8 @@ struct gameboard {
 
 
 
-constexpr sdim<ulln,121>gen_piece_masks() {
-	sdim<ulln,121> masks{};
+constexpr sdim<u64,121>gen_piece_masks() {
+	sdim<u64,121> masks{};
 	int shift=63;
 	for (int pos{0};pos<121;pos++) {
 
@@ -157,7 +158,7 @@ constexpr sdim<ulln,121>gen_piece_masks() {
 	return masks;
 }
 
-inline constexpr sdim<ulln, 121> PIECE_MASKS{gen_piece_masks()};
+inline constexpr sdim<u64, 121> PIECE_MASKS{gen_piece_masks()};
 
 
 constexpr sdim<board,121>gen_big_piece_masks() {

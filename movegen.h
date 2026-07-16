@@ -2,8 +2,7 @@
 #include <vector>
 #include "types.h"
 
-//std::vector<move> allmovesgen(const gameboard& b);
-//std::vector<move> lessbranch(const gameboard&b);
-std::vector<move> nobreak(const gameboard& b);
-void applytakes(gameboard&b, move m);
-
+namespace move_gen {
+    std::vector<move> all_moves_simple(const gameboard& b);
+    void apply_takes(gameboard&b, move m);
+}

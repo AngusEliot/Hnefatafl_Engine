@@ -9,14 +9,14 @@
 
 
 struct tt_entry {
-	ulln hash{};//the hash of the position
+	u64 hash{};//the hash of the position
 	float score{}; //the score
 	short depth{}; //the depth of the ID search that got that result
 	bool used{false}; //whether this score has been used in a lookup
 	uchar type{}; //the type of node, exact, alpha, beta
 
 	//use pext and pdep here?
-	tt_entry(ulln h, float s, int d, uchar t);
+	tt_entry(u64 h, float s, int d, uchar t);
 
 };
 
@@ -30,7 +30,7 @@ extern std::vector<tt_entry> t_table;
 
 
 
-ulln gen_full_hash(board b,board w, int kpos, bool turn);
+u64 gen_full_hash(board b,board w, int kpos, bool turn);
 tt_entry lookup();
 void store(tt_entry t);
 
@@ -39,7 +39,7 @@ void store(tt_entry t);
 
 
 
-constexpr mdim<ulln,3,364> Z_PIECE_HASHES{{
+constexpr mdim<u64,3,364> Z_PIECE_HASHES{{
 {
 0x9D39247E33776D41, 0x2AF7398005AAA5C7, 0x44DB015024623547, 0x9C15F73E62A76AE2,
 0x75834465489C0C89, 0x3290AC3A203001BF, 0x0FBBAD1F61042279, 0xE83A908FF2FB60CA,
@@ -137,4 +137,4 @@ constexpr mdim<ulln,3,364> Z_PIECE_HASHES{{
 0x7B77497B32503B12, 0x8547EDDFB81CCB94, 0x79999CDFF70902CB, 0xCFFE1939438E9B24,
 0x829626E3892D95D7}
 }};
-constexpr ulln Z_TURN_HASH{0x63E22C147B9C3403}; //apply when turn is 0.
+constexpr u64 Z_TURN_HASH{0x63E22C147B9C3403}; //apply when turn is 0.

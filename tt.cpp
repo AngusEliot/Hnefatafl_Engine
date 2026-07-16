@@ -9,7 +9,7 @@ std::vector<tt_entry> t_table; //the actual table
 
 
 
-tt_entry::tt_entry(const ulln h, const float s, const int d, const uchar t) {
+tt_entry::tt_entry(const u64 h, const float s, const int d, const uchar t) {
     hash=h;
     score=s;
     depth=static_cast<short>(d);
@@ -26,8 +26,8 @@ static int ctzl(const board&b) {
     return 127-__builtin_ctzll(b.b2); //ctzl counts from the right, so i have to do 127/63 - ctzl
 }
 
-ulln gen_full_hash(board b,board w, const int kpos, const bool turn) {
-    ulln hash{0};
+u64 gen_full_hash(board b,board w, const int kpos, const bool turn) {
+    u64 hash{0};
     while (b) { //uses ctzl method to find each piece, then add them into the hash
         const int square{ctzl(b)};
         hash^=Z_PIECE_HASHES[blk][square];

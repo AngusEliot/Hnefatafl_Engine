@@ -44,7 +44,7 @@ bool operator==(const board &a, const int& b) {
     return (a.b1==0) && (a.b2==b);
 }
 
-bool operator==(const board &a, const ulln& b) {
+bool operator==(const board &a, const u64& b) {
     return (a.b1==0) && (a.b2==b);
 }
 
@@ -59,7 +59,7 @@ bool operator!=(const board &a, const int &b) {
     return (a.b1!=0) || (a.b2!=b);
 }
 
-bool operator!=(const board &a, const ulln &b) {
+bool operator!=(const board &a, const u64 &b) {
     return (a.b1!=0) || (a.b2!=b);
 }
 

@@ -81,6 +81,11 @@ PEXT IDEA 3:
 
 I could take a hybrid approach, precalculating SOME moves and not others. This would allow me to masively reduce the amount of ram used.
 
+//game object that stores the top level info, like timer, player names etc
+//gameboard object, which is all anyone needs to see to be able to play
+//engine object, which basically just picks moves (maybe no need for this to be a class?)
+//maybe a 'danger' checker for how good a pieces position is
+
 
 
 FOR ALL IDEAS:
