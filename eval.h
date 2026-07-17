@@ -5,5 +5,5 @@
 
 #include "types.h"
 bool is_terminal_node(gameboard&b);
-double eval(gameboard&b);
+int eval(gameboard&b);
 

@@ -69,13 +69,13 @@ gameboard::gameboard() {
     boards[blk] = {0x000000000200E036,0x0380200000000000};
     boards[kng] = {0x0000000000000008,0x0000000000000000};
     boards[ksq] = {0x8020000000000008,0x0000000000020080};
-    hash=gen_full_hash(boards[blk],boards[wht],kingpos,turn);
+    hash=tt::gen_full_hash(boards[blk],boards[wht],kingpos,turn);
 
 }
 
 void gameboard::flipturn()  {
     turn = 1 - turn;
-    hash^=turn*Z_TURN_HASH;
+    hash^=turn*tt::Z_TURN_HASH;
 }
 
 

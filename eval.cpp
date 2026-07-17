@@ -5,7 +5,7 @@ bool is_terminal_node(gameboard&b) {
     return true;
 }
 
-double eval(gameboard&b) {
+int eval(gameboard&b) {
     return 1.0;
 }
 //
