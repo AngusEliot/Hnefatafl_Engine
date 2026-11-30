@@ -5,45 +5,38 @@
 // #include <array>
 // #include <vector>
 // #include "moveatkgen.h"
-
+constexpr std::array<std::string,11> SIDE_NUMBERS{ "11","10","09","08","07","06","05","04","03","02","01" };
+//constexpr std::array<std::string,4>
 // constexpr sdim<char, 11> COORDLETS{ 'a','b','c','d','e','f','g','h','i','j','k' };
 void binoutput(const board c) {
 	for (int square{0};square<121; square++) {
 		//std::cout << (c & BIG_PIECE_MASKS[square])>0ULL;
-		std::cout << (((square < 64 ? c.b1 : c.b2) & PIECE_MASKS[square])>0);
+		std::cout << (((square < 64 ? c.high : c.low) & PIECE_MASKS[square])>0);
 		if ((square+1)%11==0) std::cout << '\n';
 	}
 }
 
-
-void humanout(gameboard b) {
-	std::string bout;
-	std::vector<std::string> sidenums{ "11","10","09","08","07","06","05","04","03","02","01" };
-	for (int square{ 0 }; square < 121; square++) {
-		std::string piece{ " " };
-
-
-		if (((square < 64) ? b.boards[blk].b1 : b.boards[blk].b2) & PIECE_MASKS[square]) {
-			piece = " A ";
-		}
-		if (((square < 64) ? b.boards[wht].b1 : b.boards[wht].b2) & PIECE_MASKS[square]) {
-			piece = " D ";
-		}
-		if (((square < 64) ? b.boards[ksq].b1 : b.boards[ksq].b2) & PIECE_MASKS[square]) {
-			piece = " Q ";
-		}
-		if (((square < 64) ? b.boards[kng].b1 : b.boards[kng].b2) & PIECE_MASKS[square]) {
-			piece = " K ";
-		}
-		if (piece==" ") {
-			piece = " . ";
-		}
-
-
-		bout.append(piece);
+static int ctzl(const board&b) {
+	if (b.low==0) { //if lower load is empty, just look at high
+		if (b.high==0) return -1; //prevents undefined behaviour
+		return 63-__builtin_ctzll(b.high);
 	}
-	for (int i{ 0 }; i < 363; i+=33) {
-		std::cout << sidenums[i/33] << bout.substr(i,33) << '\n';
+	return 127-__builtin_ctzll(b.low); //ctzl counts from the right, so i have to do 127/63 - ctzl
+}
+
+
+void humanout(const gameboard &b) {
+	std::string out(363,' ');
+	board comp{b.boards[BLK]|b.boards[WHT]|b.boards[KNG]|b.boards[KSQ]};
+	for (int square{0};square<121; square++) {
+		if (b.boards[KNG] & BIG_PIECE_MASKS[square]) out[3*square+1] = 'K';
+		else if (b.boards[KSQ] & BIG_PIECE_MASKS[square]) out[3*square+1] = 'Q';
+		else if (b.boards[BLK] & BIG_PIECE_MASKS[square]) out[3*square+1] = 'A';
+		else if (b.boards[WHT] & BIG_PIECE_MASKS[square]) out[3*square+1] = 'D';
+		else out[3*square+1] = '.';
+	}
+	for (int i{ 0 }; i < 11; i++) {
+		std::cout << SIDE_NUMBERS[i] << out.substr(33*i,33) << '\n';
 	}
 	std::cout << "   A  B  C  D  E  F  G  H  I  J  K" << '\n';
 	std::cout << '\n';

@@ -24,6 +24,5 @@ add_executable(Hnefatafl_Current
         makeunmake.cpp
         eval.cpp
         eval.h
-        unused/othermovegen.cpp
-        unused/dump.cpp
+        pext.cpp
 )

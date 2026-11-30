@@ -21,8 +21,7 @@ template <typename T, std::size_t length>
 using sdim = std::array<T, length>;
 
 
-using uchar = unsigned char;
-
+using u8 = unsigned char;
 using u64 = unsigned long long;
 
 //using board = __uint128_t;
@@ -32,17 +31,13 @@ using u64 = unsigned long long;
 
 /*---ENUMS---*/
 
-enum ptype : short {
-	blk,
-	wht,
-	kng,
-	ksq
+enum PIECE_TYPES : short {
+	BLK,
+	WHT,
+	KNG,
+	KSQ
 };
 
-
-enum direction {
-	up,down,left,right
-};
 
 /*---STRUCTS---*/
 
@@ -51,79 +46,92 @@ enum direction {
 //32 bits for score
 
 struct move {
-	uchar start{};
-	uchar end{};
-	uchar caps{};
+	u8 start{};
+	u8 end{};
+	u8 caps{};
 
 
-	move(const int s, const int e, const uchar c) {
-		start=static_cast<uchar>(s);
-		end=static_cast<uchar>(e);
+	move(const int s, const int e, const u8 c) {
+		start=static_cast<u8>(s);
+		end=static_cast<u8>(e);
 		caps=c;
 	}
-
 
 	[[nodiscard]] bool capture(const int direction) const {
 		return caps&(1<<direction);
 	}
 };
 
-// struct move {
-// 	int start{}, end{};
-// };
-
-
-
-
-// struct newmove {
-// 	char start{ 121 }, end{ 121 };
-
-// 	newmove(short from, short to) {
-// 		start = char(from);
-// 		end = char(to);
-// 	}
-// };
-
-
-
-
 
 
 struct board {
-	u64 b1{};
-	u64 b2{};
+	u64 high{};
+	u64 low{};
 
-	bool operator[](const int& square) const;
-	board operator-() const {
-		return board {~b1,(~b2)+1};
+	constexpr explicit operator bool() const {
+		//cannot be used for implicit conversions. An if is explicit so this is fine
+		return high|low;
 	}
-
-	explicit operator bool() const {
-		return b1|b2;
-	}
-
-	//friend board operator==
 };
 
+constexpr board operator-(const board& a) {
+	return board {~a.high,(~a.low)+1};
+}
 
-board operator|(const board& a, const board& b);
-board operator&(const board& lhs, const board& rhs);
-board operator^(const board& lhs, const board& rhs);
-board& operator|=(board& lhs, const board& rhs);
-board& operator&=(board& lhs, const board& rhs);
-board& operator^=(board& lhs, const board& rhs);
+constexpr board operator|(const board& lhs, const board& rhs) {
+	return board{lhs.high|rhs.high,lhs.low|rhs.low};
+}
+
+constexpr board operator&(const board& lhs, const board& rhs) {
+	return board{lhs.high&rhs.high,lhs.low&rhs.low};
+}
+
+constexpr board operator^(const board& lhs, const board& rhs) {
+	return board{lhs.high^rhs.high,lhs.low^rhs.low};
+}
+
+constexpr board& operator|=(board& lhs, const board& rhs) {
+	lhs=lhs|rhs;
+	return lhs;
+}
+
+constexpr board& operator&=(board& lhs, const board& rhs) {
+	lhs=lhs&rhs;
+	return lhs;
+}
+
+constexpr board& operator^=(board& lhs, const board& rhs) {
+	lhs=lhs^rhs;
+	return lhs;
+}
 
 
-bool operator==(const board& a, const board& b);
-bool operator==(const board &a, const int& b);
-bool operator==(const board &a, const u64& b);
+constexpr bool operator==(const board &lhs, const board &rhs) {
+	return (lhs.high==rhs.high) && (lhs.low==rhs.low);
+}
 
-bool operator!=(const board &a, const board &b);
-bool operator!=(const board &a, const int &b);
-bool operator!=(const board &a, const u64 &b);
+constexpr bool operator==(const board &lhs, const int& rhs) {
+	return (lhs.high==0) && (lhs.low==rhs);
+}
+
+constexpr bool operator==(const board &lhs, const u64& rhs) {
+	return (lhs.high==0) && (lhs.low==rhs);
+}
 
 
 
+
+constexpr bool operator!=(const board &lhs, const board &rhs) {
+	return (lhs.high!=rhs.high) || (lhs.low!=rhs.low);
+}
+
+constexpr bool operator!=(const board &lhs, const int &rhs) {
+	return (lhs.high!=0) || (lhs.low!=rhs);
+}
+
+constexpr bool operator!=(const board &lhs, const u64 &rhs) {
+	return (lhs.high!=0) || (lhs.low!=rhs);
+}
 
 
 

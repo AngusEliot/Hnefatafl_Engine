@@ -18,22 +18,6 @@
 ## Data structures
 
 
-//gameboard does not store stack.
-//engine object stores stack
-//
-
-
-
-
-//rewrite
-
-
-
-
-
-//which is the "lower one"? b1 or 2. ITS B2
-
-
 /*HEURISTICS
 * distance to king of black pieces may be measured just as simple x + y dist not pythagorean dist
 * shieldwall rule can essentially be ignored
@@ -56,9 +40,9 @@ PEXT IDEA 1:
 A lot of the 2^20 combinations arent unique. based on this, what if i had tow arrays. one which is all unique combos and their associated movesets,
 and another array which maps the pext results to these.
 
-There are about 81000 unique boards, so:
+There are about 81000 unique boards, so: <- findings from that spreadsheet
 2^20 combos * 121 squares * 4 bytes (because there are more than 2^16 combos) = 484MB
-81000 x 16 bytes= 1.24MB
+81000 x 16 bytes= 1.24MB (minimal, but i dont think you can do that)
 
 Adds up to about 500MB of PEXT
 
@@ -69,7 +53,7 @@ Bitfields are also relevant to this topic.
 PEXT IDEA 2:
 
 I could also split the PEXT table into rank and file. THis reduces the maths by a lot, to:
-2 (121 * 2^10 * 16) = 3.9MB
+2 (121 * 2^10 * 16) = 3.9MB <- what i have now
 
 This very much could be the best option, space time wise.
 This would mean that to get all moves for a piece:

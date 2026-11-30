@@ -5,7 +5,7 @@
 //16 byte
 namespace tt {
 
-	enum: uchar{
+	enum: u8{
 		UPPER_BOUND,
 		LOWER_BOUND,
 		EXACT
@@ -17,10 +17,10 @@ namespace tt {
 		int score{}; //the score
 		short depth{}; //the depth of the ID search that got that result
 		bool used{false}; //whether this score has been used in a lookup
-		uchar type{}; //the type of node, exact, alpha, beta
+		u8 type{}; //the type of node, exact, alpha, beta
 
 		//use pext and pdep here?
-		tt_entry(u64 h, float s, int d, uchar t);
+		tt_entry(u64 h, float s, int d, u8 t);
 
 	};
 

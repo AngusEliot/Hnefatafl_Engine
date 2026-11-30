@@ -5,4 +5,4 @@
 #pragma once
 #include "types.h"
 void binoutput(board b);
-void humanout(gameboard b);
+void humanout(const gameboard &b);
