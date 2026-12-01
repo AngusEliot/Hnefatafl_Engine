@@ -1,17 +1,15 @@
-#include "types.h"
-#include <bitset>
+#include "board.h"
+#include "gameboard.h"
 #include<iostream>
 #include <string>
-// #include <array>
-// #include <vector>
-// #include "moveatkgen.h"
+
+
 constexpr std::array<std::string,11> SIDE_NUMBERS{ "11","10","09","08","07","06","05","04","03","02","01" };
-//constexpr std::array<std::string,4>
-// constexpr sdim<char, 11> COORDLETS{ 'a','b','c','d','e','f','g','h','i','j','k' };
+
 void binoutput(const board c) {
 	for (int square{0};square<121; square++) {
 		//std::cout << (c & BIG_PIECE_MASKS[square])>0ULL;
-		std::cout << (((square < 64 ? c.high : c.low) & PIECE_MASKS[square])>0);
+		std::cout << static_cast<bool>(c & BIG_PIECE_MASKS[square]);
 		if ((square+1)%11==0) std::cout << '\n';
 	}
 }
@@ -42,17 +40,6 @@ void humanout(const gameboard &b) {
 	std::cout << '\n';
 
 }
-
-// //if string is 6 characters
-// //if 1st and 4th are letter between A and K
-
-// int in(std::vector<std::string> list, std::string substring) {
-	
-// 	for (int i{ 0 }; i < list.size();i++) {
-// 		if (substring == list[i]) return i;
-// 	}
-// 	return -1;
-// }
 
 // move getusermove(gameboard& b) {
 // 	std::vector<std::string> lets{"A","B","C","D","E","F","G","H","I","J","K"};

@@ -1,23 +1,13 @@
+#include <bmi2intrin.h>
 #include <iostream>
 #include <vector>
 #include "pext.h"
 #include "io.h"
 #include "movegen.h"
 #include "timer.h"
-#include "types.h"
+#include "gameboard.h"
 
-
-//#include "tt.h"
-
-/* CODE STYLE
- * Everything with underscore style except constants, which are all caps underscore
- */
-
-
-
-
-
-
+constexpr unsigned long long test = _pext_u64(10101ULL,110011ULL);
 
 int main()
 {
@@ -25,10 +15,6 @@ int main()
 	Timer t;
 	gameboard b;
 	humanout(b);
-	auto moves = move_gen::all_moves_simple(b);
-	auto moves2 = move_gen::from_pext(b);
-
-	std::cout << moves2.size();
 	return 0;
 }
 

@@ -1,4 +1,4 @@
-// constexpr board c_gen_board_combo(bool direction, int square, ulln combonum){  constexpr pdep alternative
+// constexpr board coxtexpr_gen_board_combo(bool direction, int square, ulln combonum){  constexpr pdep alternative
 //     board mask{(direction==horizontal?PEXT_H_MASKS[square]:PEXT_V_MASKS[square])};
 //     board result{};
 //     ulln onebit{1};

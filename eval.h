@@ -3,7 +3,7 @@
 //
 #pragma once
 
-#include "types.h"
-bool is_terminal_node(gameboard&b);
-int eval(gameboard&b);
+// #include "types.h"
+// bool is_terminal_node(gameboard&b);
+// int eval(gameboard&b);
 

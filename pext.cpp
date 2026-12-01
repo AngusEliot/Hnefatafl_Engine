@@ -1,4 +1,3 @@
-#include "types.h"
 // #include <vector>
 #include "pext.h"
 #include "io.h"
@@ -6,8 +5,9 @@
 #include <immintrin.h>
 
 namespace pext{
-	sdim<board,123904> PEXT_H_TABLE;
-	sdim<board,123904> PEXT_V_TABLE;
+	using u64 = unsigned long long;
+	std::array<board,123904> PEXT_H_TABLE;
+	std::array<board,123904> PEXT_V_TABLE;
 	static board gen_board_combo(const bool direction, const int square,const u64 combonum){
 		const board mask{(direction==HORIZONTAL?PEXT_H_MASKS[square]:PEXT_V_MASKS[square])};
 		board c{};
@@ -50,7 +50,7 @@ namespace pext{
 	//
 	//
 	//
-	static void r_gen_pext_array(sdim<board,123904>& pextarr,const bool direction){ //this is only half.
+	static void r_gen_pext_array(std::array<board,123904>& pextarr,const bool direction){ //this is only half.
 	    for (int square{0};square<121;square++){
 	        //for each square there are 1024 combinations (2^10)
 	        //store combo at: table[square*1024 + pextindex]

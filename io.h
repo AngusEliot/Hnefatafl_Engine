@@ -3,6 +3,7 @@
 //
 
 #pragma once
-#include "types.h"
+#include "gameboard.h"
+#include "board.h"
 void binoutput(board b);
 void humanout(const gameboard &b);

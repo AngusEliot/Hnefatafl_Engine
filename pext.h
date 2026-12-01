@@ -1,13 +1,14 @@
 #pragma once
 
-#include "types.h"
+#include "board.h"
+
 enum{
 	VERTICAL,
 	HORIZONTAL
 };
 namespace pext {
-	constexpr sdim<board,121> gen_masks(const bool direction){
-		sdim<board,121> masks{};
+	constexpr std::array<board,121> gen_masks(const bool direction){
+		std::array<board,121> masks{};
 
 		if (direction==HORIZONTAL){ //horizontal
 			for (int square{0};square<121;square++){
@@ -36,11 +37,11 @@ namespace pext {
 		return masks;
 	}
 
-	inline constexpr sdim<board,121> PEXT_V_MASKS{gen_masks(VERTICAL)};
-	inline constexpr sdim<board,121> PEXT_H_MASKS{gen_masks(HORIZONTAL)};
+	inline constexpr std::array<board,121> PEXT_V_MASKS{gen_masks(VERTICAL)};
+	inline constexpr std::array<board,121> PEXT_H_MASKS{gen_masks(HORIZONTAL)};
 
-	extern sdim<board,123904> PEXT_H_TABLE;
-	extern sdim<board,123904> PEXT_V_TABLE;
+	extern std::array<board,123904> PEXT_H_TABLE;
+	extern std::array<board,123904> PEXT_V_TABLE;
 
 	void init_pext_tables();
 	board gen_single_piece_moves(const board& comp, int square);

@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
-#include "types.h"
+#include "gameboard.h"
+#include "move.h"
 
 enum {
     up,
