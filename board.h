@@ -2,7 +2,7 @@
 #include <array>
 #include <iostream>
 struct board {
-    unsigned long long high{};
+    unsigned long long high{}; //all of this gets compiled to mm128s anyway, so im not worrying about it
     unsigned long long low{};
 
     constexpr explicit operator bool() const {
@@ -66,6 +66,17 @@ constexpr bool operator!=(const board &lhs, const int &rhs) {
 constexpr bool operator!=(const board &lhs, const unsigned long long &rhs) {
     return (lhs.high!=0) || (lhs.low!=rhs);
 }
+
+
+constexpr int ctzl_128(const board&b) {
+    if (b.low) { //if lower load is empty, just look at high
+        return __builtin_ctzll(b.low);
+    }
+    return 64+__builtin_ctzll(b.high);
+}
+
+
+
 
 constexpr std::array<board,121>gen_big_piece_masks() {
     std::array<board,121> masks{};

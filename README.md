@@ -87,3 +87,10 @@ To pair with count-leading-zeros, i will use var&-var
 // Created by Angus Eliot on 24/04/2026.
 //
 */
+## UI
+Im not sure how i would want the ui to work, and whether i should focus on that first. \
+It would be nice to not do insane string processing.
+A basic web thing with js for ts?\
+FXTUI could be cool - a nice way to do KB/interactive display stuff. could do multithreaded stuff, one on ui other on processing
+
+

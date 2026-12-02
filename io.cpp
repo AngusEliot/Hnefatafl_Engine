@@ -23,6 +23,7 @@ static int ctzl(const board&b) {
 }
 
 
+
 void humanout(const gameboard &b) {
 	std::string out(363,' ');
 	board comp{b.boards[BLK]|b.boards[WHT]|b.boards[KNG]|b.boards[KSQ]};
