@@ -2,8 +2,10 @@
 // Created by Angus Eliot on 20/06/2026.
 //
 #pragma once
+#include "gameboard.h"
 
-// #include "types.h"
-// bool is_terminal_node(gameboard&b);
-// int eval(gameboard&b);
-
+namespace eval {
+    int evaluation(gameboard&b);
+    bool attackers_win(const gameboard&b);
+    bool defenders_win(const gameboard&b);
+}

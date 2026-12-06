@@ -8,12 +8,12 @@
 enum PIECE_TYPES : short {
     BLK,
     WHT,
-    KNG,
-    KSQ
+    KNG
 };
-
+constexpr board KING_SQUARES {0x8020000000000008,0x0000000000020080};
+constexpr board CORNER_SQUARES {0x8020000000000000,0x0000000000020080};
 struct gameboard {
-    std::array<board, 4> boards;
+    std::array<board, 3> boards;
     bool turn{false};
     int kingpos{60};
     unsigned long long hash;

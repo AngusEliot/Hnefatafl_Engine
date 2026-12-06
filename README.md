@@ -94,3 +94,5 @@ A basic web thing with js for ts?\
 FXTUI could be cool - a nice way to do KB/interactive display stuff. could do multithreaded stuff, one on ui other on processing
 
 
+#intrinsics -
+__m128i _mm_xor_si128 (__m128i a, __m128i b 

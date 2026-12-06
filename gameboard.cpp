@@ -14,7 +14,7 @@ gameboard::gameboard() {
     boards[BLK] = {0x1F00800040180380,0xE00C010000807C00};
     boards[WHT] = {0x000000000200E036,0x0380200000000000};
     boards[KNG] = {0x0000000000000008,0x0000000000000000};
-    boards[KSQ] = {0x8020000000000008,0x0000000000020080};
+
     hash=tt::gen_full_hash(boards[BLK],boards[WHT],kingpos,turn);
 
 }

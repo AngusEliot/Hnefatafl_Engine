@@ -4,12 +4,56 @@
 // #include <chrono>
 // #include <cmath>
 //
-// #include "movegen.h"
-// #include "types.h"
-// #include "eval.h"
-// #include "tt.h"
-//
-// namespace search {
+#include "movegen.h"
+#include "gameboard.h"
+#include "eval.h"
+#include "tt.h"
+#include "eval.h"
+
+namespace search {
+    int naiveMinimax(gameboard&b, const int depth) {
+        if (depth == 0) {
+            return eval::evaluation(b);
+        }
+        if (eval::defenders_win(b)) {
+            return std::numeric_limits<int>::max();
+        }
+        if (eval::attackers_win(b)) {
+            return std::numeric_limits<int>::min();
+        }
+
+        if (b.turn == 0) {
+            int max{std::numeric_limits<int>::min()};
+            for (move m: move_gen::from_pext(b)) {
+                b.apply_move(m);
+                b.flipturn();
+                int score{naiveMinimax(b, depth-1)};
+                b.flipturn();
+                b.apply_move(m);
+                if (score>max) max = score;
+            }
+            return max;
+        }
+
+        else {
+            int min{std::numeric_limits<int>::max()};
+            for (move m: move_gen::from_pext(b)) {
+                b.apply_move(m);
+                b.flipturn();
+                int score{naiveMinimax(b, depth-1)};
+                b.flipturn();
+                b.apply_move(m);
+                if (score<min) min = score;
+            }
+            return min;
+        }
+
+
+
+
+
+
+    }
 //     //search
 //     // struct Searcher {
 //     //     move best_at_root;
@@ -107,7 +151,7 @@
 //             }
 //         }
 //     }
-// }
+}
 //
 //
 // namespace search {

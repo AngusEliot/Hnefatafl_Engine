@@ -7,24 +7,39 @@
 #include "timer.h"
 #include "gameboard.h"
 #include <bitset>
+#include <print>
 
 //constexpr unsigned long long test = _pext_u64(10101ULL,110011ULL);
 
+//can i do the a^= (a&-a)
 
+//or do i need to do the mask version?.
 
+// struct gb {
+// 	std::array<board, 3> boards;
+// 	bool turn{false};
+// 	int kingpos{60};
+// 	unsigned long long hash;
+// };
 
 //FIXME: il work on this later. i may have to change which end the padding is at
 //padding should be at top of high
 
 int main()
 {
-
-	//pext::init_pext_tables();
-	//Timer t;
+	Timer t;
+	pext::init_pext_tables();
+	auto ptime{t.elapsed()};
 	gameboard b;
 	humanout(b);
+	auto moves = move_gen::from_pext(b);
+	//std::print("{0}",moves.size());
+	//std::print("{2} {1}{0}!\n", 23, "C++", "Hello"); // overload (1)
+	std::cout << ptime;
 	//testn::point p1;
 	//testn::point p2;
+
+
 
 	//testn::point p3{p1+p2};
 

@@ -12,42 +12,32 @@
 namespace move_gen {
     using u8 = unsigned char;
 
-    static int ctzl(const board &b) {
-        if (b.low == 0) {
-            //if lower load is empty, just look at high
-            if (b.high == 0) return -1; //prevents undefined behaviour
-            return 63 - __builtin_ctzll(b.high);
-        }
-        return 127 - __builtin_ctzll(b.low); //ctzl counts from the right, so i have to do 127/63 - ctzl
-    }
-
     u8 gen_takes(const gameboard &b, const int to) {
         u8 caps{};
-        const board &teammate{b.boards[b.turn]}; //if its 0 its black if its 1 its white
+        const board teammate{b.turn?b.boards[WHT]|b.boards[KNG]:b.boards[BLK]}; //if its 0 its black if its 1 its white
         const board &enemy{b.boards[1 - b.turn]};
-        const int nearest{11 * (to / 11)};
         if (((to - 22) >= 0) && (enemy & BIG_PIECE_MASKS[to - 11]) && (teammate & BIG_PIECE_MASKS[to - 22])) {
             caps |= (1 << up);
         }
         if (((to + 22) < 121) && (enemy & BIG_PIECE_MASKS[to + 11]) && (teammate & BIG_PIECE_MASKS[to + 22])) {
             caps |= (1 << down);
         }
-        if (((to - 2) >= nearest) && (enemy & BIG_PIECE_MASKS[to - 1]) && (teammate & BIG_PIECE_MASKS[to - 2])) {
+        if (((to - 2) > LEFT_ROW_ENDS[to]) && (enemy & BIG_PIECE_MASKS[to - 1]) && (
+                teammate & BIG_PIECE_MASKS[to - 2])) {
             caps |= (1 << left);
         }
-        if (((to + 2) < nearest + 11) && (enemy & BIG_PIECE_MASKS[to + 1]) && (teammate & BIG_PIECE_MASKS[to + 2])) {
+        if (((to + 2) < RIGHT_ROW_ENDS[to]) && (enemy & BIG_PIECE_MASKS[to + 1]) && (
+                teammate & BIG_PIECE_MASKS[to + 2])) {
             caps |= (1 << right);
         }
         return caps;
     }
 
 
-
     static void gen_king_moves(const gameboard &b, std::vector<move> &list) {
         //the king has different rules for movegen, so seperate function
         const int square{b.kingpos};
         const board comp{b.boards[BLK] | b.boards[WHT]};
-        const int nearest{11 * (square / 11)};
         for (int targ{square - 11}; (targ > -1) && !(comp & BIG_PIECE_MASKS[targ]); targ -= 11) {
             //up
             list.emplace_back(square, targ, gen_takes(b, targ));
@@ -56,11 +46,11 @@ namespace move_gen {
             //down
             list.emplace_back(square, targ, gen_takes(b, targ));
         }
-        for (int targ{square - 1}; (targ > nearest - 1) && !(comp & BIG_PIECE_MASKS[targ]); targ -= 1) {
+        for (int targ{square - 1}; (targ > LEFT_ROW_ENDS[square]) && !(comp & BIG_PIECE_MASKS[targ]); targ -= 1) {
             //left
             list.emplace_back(square, targ, gen_takes(b, targ));
         }
-        for (int targ{square + 1}; (targ < nearest + 11) && !(comp & BIG_PIECE_MASKS[targ]); targ += 1) {
+        for (int targ{square + 1}; (targ < RIGHT_ROW_ENDS[square]) && !(comp & BIG_PIECE_MASKS[targ]); targ += 1) {
             //right
             list.emplace_back(square, targ, gen_takes(b, targ));
         }
@@ -71,10 +61,9 @@ namespace move_gen {
         board target{b.boards[b.turn]};
         list.reserve(150);
         if (b.turn) gen_king_moves(b, list);
-        const board comp{b.boards[BLK] | b.boards[WHT] | b.boards[KNG] | b.boards[KSQ]};
+        const board comp{b.boards[BLK] | b.boards[WHT] | b.boards[KNG] | CORNER_SQUARES};
         while (target) {
-            const int square{ctzl(target)};
-            const int nearest{11 * (square / 11)};
+            const int square{clzl_128(target)};
             //up
             for (int targ{square - 11}; (targ >= 0) && !(comp & BIG_PIECE_MASKS[targ]); targ -= 11) {
                 list.emplace_back(square, targ, gen_takes(b, targ));
@@ -84,11 +73,11 @@ namespace move_gen {
                 list.emplace_back(square, targ, gen_takes(b, targ));
             }
             //left
-            for (int targ{square - 1}; (targ > nearest - 1) && !(comp & BIG_PIECE_MASKS[targ]); targ -= 1) {
+            for (int targ{square - 1}; (targ > LEFT_ROW_ENDS[square]) && !(comp & BIG_PIECE_MASKS[targ]); targ -= 1) {
                 list.emplace_back(square, targ, gen_takes(b, targ));
             }
             //right
-            for (int targ{square + 1}; (targ < nearest + 11) && !(comp & BIG_PIECE_MASKS[targ]); targ += 1) {
+            for (int targ{square + 1}; (targ < RIGHT_ROW_ENDS[square]) && !(comp & BIG_PIECE_MASKS[targ]); targ += 1) {
                 list.emplace_back(square, targ, gen_takes(b, targ));
             }
             target ^= BIG_PIECE_MASKS[square];
@@ -96,17 +85,27 @@ namespace move_gen {
         return list;
     }
 
+    //I am now confident that the logic for this is all correct
     std::vector<move> from_pext(const gameboard &b) {
         std::vector<move> list{};
-        board pieces{b.boards[b.turn]};
         list.reserve(150);
-        if (b.turn) gen_king_moves(b, list); //FIXME: do this pext style with something idk
-        const board comp{b.boards[BLK] | b.boards[WHT] | b.boards[KNG] | b.boards[KSQ]};
-        while (pieces) {
-            const int square{ctzl(pieces)};
-            board moves{pext::gen_single_piece_moves(comp, square)};
+        if (b.turn) {
+            const board comp{b.boards[BLK] | b.boards[WHT]};
+            board moves{pext::gen_single_piece_moves(comp, b.kingpos)};
             while (moves) {
-                const int to{ctzl(moves)};
+                const int to{clzl_128(moves)};
+                list.emplace_back(b.kingpos, to, gen_takes(b, to));
+                moves ^= BIG_PIECE_MASKS[to];
+            }
+        }
+        board pieces{b.boards[b.turn]};
+        const board comp{b.boards[BLK] | b.boards[WHT] | b.boards[KNG] | CORNER_SQUARES};
+        while (pieces) {
+            const int square{clzl_128(pieces)};
+            board moves{pext::gen_single_piece_moves(comp, square)};
+            moves.high &= ~0x8ULL; //take out the king square because pieces can move over it but not stop on it.
+            while (moves) {
+                const int to{clzl_128(moves)};
                 list.emplace_back(square, to, gen_takes(b, to));
                 moves ^= BIG_PIECE_MASKS[to];
             }

@@ -14,30 +14,24 @@ void binoutput(const board c) {
 	}
 }
 
-static int ctzl(const board&b) {
-	if (b.low==0) { //if lower load is empty, just look at high
-		if (b.high==0) return -1; //prevents undefined behaviour
-		return 63-__builtin_ctzll(b.high);
-	}
-	return 127-__builtin_ctzll(b.low); //ctzl counts from the right, so i have to do 127/63 - ctzl
-}
-
-
 
 void humanout(const gameboard &b) {
-	std::string out(363,' ');
-	board comp{b.boards[BLK]|b.boards[WHT]|b.boards[KNG]|b.boards[KSQ]};
+	std::string out;
+	board comp{b.boards[BLK]|b.boards[WHT]|b.boards[KNG]|KING_SQUARES};
 	for (int square{0};square<121; square++) {
-		if (b.boards[KNG] & BIG_PIECE_MASKS[square]) out[3*square+1] = 'K';
-		else if (b.boards[KSQ] & BIG_PIECE_MASKS[square]) out[3*square+1] = 'Q';
-		else if (b.boards[BLK] & BIG_PIECE_MASKS[square]) out[3*square+1] = 'A';
-		else if (b.boards[WHT] & BIG_PIECE_MASKS[square]) out[3*square+1] = 'D';
-		else out[3*square+1] = '.';
+		if (b.boards[KNG] & BIG_PIECE_MASKS[square]) out.append(" K ");
+		else if (KING_SQUARES & BIG_PIECE_MASKS[square]) out.append(" Q ");
+		else if (b.boards[BLK] & BIG_PIECE_MASKS[square]) out.append(" A ");
+		else if (b.boards[WHT] & BIG_PIECE_MASKS[square]) out.append(" D ");
+		else out.append(" . ");
 	}
+	//self.pieces={0:" ੶ ",1:" ⚔ ",2:" ⛉ ",3:" 🜲 ",4:" 🝱 "}
+	std::cout << "   ┌─────────────────────────────────┐\n";
 	for (int i{ 0 }; i < 11; i++) {
-		std::cout << SIDE_NUMBERS[i] << out.substr(33*i,33) << '\n';
+		std::cout << SIDE_NUMBERS[i] << " │" << out.substr(33*i,33) << "│\n";
 	}
-	std::cout << "   A  B  C  D  E  F  G  H  I  J  K" << '\n';
+	std::cout << "   └─────────────────────────────────┘\n";
+	std::cout << "     A  B  C  D  E  F  G  H  I  J  K" << '\n';
 	std::cout << '\n';
 
 }
@@ -92,3 +86,13 @@ void humanout(const gameboard &b) {
 // 	mout.append(ns[10-mey]);
 // 	return mout;
 // }
+/*
+ * 1.2
+ * 1.5
+ * 2
+ * 3
+ * 5
+ * 10
+ * 25
+ * 50
+ */

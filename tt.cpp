@@ -17,24 +17,15 @@ namespace tt {
     // }
 
 
-
-    static int ctzl(const board&b) {
-        if (b.low==0) { //if lower load is empty, just look at b1
-            if (b.high==0) return -1; //prevents undefined behaviour
-            return 63-__builtin_ctzll(b.high);
-        }
-        return 127-__builtin_ctzll(b.low); //ctzl counts from the right, so i have to do 127/63 - ctzl
-    }
-
     u64 gen_full_hash(board b,board w, const int kpos, const bool turn) {
         u64 hash{0};
         while (b) { //uses ctzl method to find each piece, then add them into the hash
-            const int square{ctzl(b)};
+            const int square{clzl_128(b)};
             hash^=Z_PIECE_HASHES[BLK][square];
             b^=BIG_PIECE_MASKS[square]; //remove lsb
         }
         while (w) {
-            const int square{ctzl(w)};
+            const int square{clzl_128(w)};
             hash^=Z_PIECE_HASHES[WHT][square];
             w^=BIG_PIECE_MASKS[square];
         }

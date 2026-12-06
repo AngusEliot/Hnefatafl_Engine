@@ -25,7 +25,7 @@ namespace pext{
 	    return ind;
 	}
 
-	//NOTE: i have made it so that gen_pext_index is the direct inverse of gen_board_combo. therefore in gen_pext_array, it is unnecessary to calculate the pext value,and combonum can be used
+	//i have made it so that gen_pext_index is the direct inverse of gen_board_combo. therefore in gen_pext_array, it is unnecessary to calculate the pext value,and combonum can be used
 
 	static board single_piece_moves(const board comp,const int square, const bool direction){
 	    board moves{};
@@ -42,28 +42,22 @@ namespace pext{
     		for (int targ{ square + 11 }; (targ < 121 ) && !(comp&BIG_PIECE_MASKS[targ]); targ += 11) //down
     			moves|=BIG_PIECE_MASKS[targ];
 	    }
-		//moves.high^=PIECE_MASKS[60]; //take out the king square //NOTE may have to deal with this, i dont remember
+
+
 	    return moves;
 	}
 
-	//
-	//
-	//
-	//
-	static void r_gen_pext_array(std::array<board,123904>& pextarr,const bool direction){ //this is only half.
-	    for (int square{0};square<121;square++){
-	        //for each square there are 1024 combinations (2^10)
-	        //store combo at: table[square*1024 + pextindex]
-	        for (int combonum{0};combonum<1024;combonum++){
-	            const board combo{gen_board_combo(direction,square,combonum)};
-	            pextarr[1024*square + combonum]= single_piece_moves(combo,square,direction);
-	        }
-	    }
-	}
-
 	void init_pext_tables() {
-	    r_gen_pext_array(PEXT_H_TABLE,HORIZONTAL);
-	    r_gen_pext_array(PEXT_V_TABLE,VERTICAL);
+		for (int square{0};square<121;square++){
+			//for each square there are 1024 combinations (2^10)
+			//store combo at: table[square*1024 + pextindex]
+			for (int combonum{0};combonum<1024;combonum++){
+				const board h_combo{gen_board_combo(HORIZONTAL,square,combonum)};
+				PEXT_H_TABLE[1024*square + combonum]= single_piece_moves(h_combo,square,HORIZONTAL);
+				const board v_combo{gen_board_combo(VERTICAL,square,combonum)};
+				PEXT_V_TABLE[1024*square + combonum]= single_piece_moves(v_combo,square,VERTICAL);
+			}
+		}
 	}
 
 	board gen_single_piece_moves(const board& comp, const int square) {
