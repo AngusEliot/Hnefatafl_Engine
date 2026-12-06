@@ -8,8 +8,29 @@ namespace eval {
         0b0110000000001100000000011000000000100000000000001111111000000000
     }; //- corner squares and the ones adjacent, because this just adds cost
 
+    void gen_kmap() {
+        std::array<int,121> kmap{};
+        for (int i=0;i<121;i++) {
+            int row=i/11;
+            int col=i%11;
+            kmap[11*row+col]=abs(row-5)+abs(col-5);
+        }
+    }
+
+
+
+
     int evaluation(gameboard &b) {
-        return 1.0;
+        int score=0;
+        score+=popcnt_128(b.boards[WHT]);
+        score-=popcnt_128(b.boards[BLK]);
+        //avoid fp where possible.
+        //piece has base value of 1.
+        //mutliply by 10 for 1.0x value
+        //multiply by 15 for 1.5x etc
+
+
+        return score;
         /* EVAL CRITERIA:
          * RAW MATERIAL
          * POSITIONAL ADVANTAGE
