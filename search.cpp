@@ -11,50 +11,143 @@
 #include "eval.h"
 
 namespace search {
+    //standard naive minimax
+    constexpr int INF {std::numeric_limits<int>::max()};
+    constexpr std::array<int,2> BWMUL{-1,1};
+
     int naiveMinimax(gameboard&b, const int depth) {
         if (depth == 0) {
             return eval::evaluation(b);
         }
         if (eval::defenders_win(b)) {
-            return std::numeric_limits<int>::max();
+            return INF;
         }
         if (eval::attackers_win(b)) {
-            return std::numeric_limits<int>::min();
+            return -INF;
         }
 
         if (b.turn == 0) {
-            int max{std::numeric_limits<int>::min()};
+            int score {-INF};
             for (move m: move_gen::from_pext(b)) {
                 b.apply_move(m);
                 b.flipturn();
-                int score{naiveMinimax(b, depth-1)};
+                score = std::max(naiveMinimax(b, depth-1),score);
                 b.flipturn();
                 b.apply_move(m);
-                if (score>max) max = score;
             }
-            return max;
+            return score;
         }
-
         else {
-            int min{std::numeric_limits<int>::max()};
+            int score {INF};
             for (move m: move_gen::from_pext(b)) {
                 b.apply_move(m);
                 b.flipturn();
-                int score{naiveMinimax(b, depth-1)};
+                score = std::min(naiveMinimax(b, depth-1),score);
                 b.flipturn();
                 b.apply_move(m);
-                if (score<min) min = score;
             }
-            return min;
+            return score;
+        }
+    }
+
+    int naiveNegamax(gameboard&b, const int depth) {
+        if (depth == 0) {
+            return BWMUL[b.turn]*eval::evaluation(b);
+        }
+        if (eval::defenders_win(b)) {
+            return BWMUL[b.turn] * INF;
+        }
+        if (eval::attackers_win(b)) {
+            return BWMUL[b.turn] * -INF; //TODO: may have to deal with these
         }
 
 
-
-
-
-
-
+        int score {std::numeric_limits<int>::min()};
+        for (move m: move_gen::from_pext(b)) {
+            b.apply_move(m);
+            b.flipturn();
+            score = std::max(naiveMinimax(b, depth-1),score);
+            b.flipturn();
+            b.apply_move(m);
+        }
+        return score;
     }
+
+
+    static std::vector<int> score_moves(const std::vector<move>&moves) {
+        std::vector<int> sortscores;
+        sortscores.reserve(moves.size());
+        for (move m: moves) {
+            int score{0};
+            if (m.is_king()) [[unlikely]] score+=3;
+            score+=m.ncaps();
+            sortscores.push_back(score); //this ordering is dumb asf
+        }
+        return sortscores;
+    }
+
+
+
+    static void pick_move(std::vector<move>& moves,std::vector<int>& sortscores, const int i) {
+        int max=i;
+        for (int m=i; m<moves.size(); m++) {
+            if (sortscores[m]>sortscores[max]) [[unlikely]]
+                max=m;
+        }
+        std::swap(moves[max], moves[i]);
+        std::swap(sortscores[max], sortscores[i]);
+    }
+
+    //NOTE: initial call is alpha_beta_negamax( b ,depth ,-INF, INF)
+    int alpha_beta_negamax(gameboard&b, const int depth,int alpha, int beta) {
+        if (depth == 0) {
+            return BWMUL[b.turn]*eval::evaluation(b);
+        }
+        if (eval::defenders_win(b)) {
+            return BWMUL[b.turn] * INF;
+        }
+        if (eval::attackers_win(b)) {
+            return BWMUL[b.turn] * -INF; //TODO: may have to deal with these
+        }
+
+        std::vector<move> moves{move_gen::from_pext(b)};
+        std::vector<int> sort_scores{score_moves(moves)};
+        int score {-INF};
+        //you could have a sperate move scores array, then just swap both the move and its score?
+        for (int i=0; i<moves.size(); i++) {
+            pick_move(moves,sort_scores,i); //swaps best move into place
+            b.apply_move(moves[i]);
+            b.flipturn();
+            score = std::max(alpha_beta_negamax(b, depth-1,-beta,-alpha),score);
+            alpha=std::max(alpha,score);
+            b.flipturn();
+            b.apply_move(moves[i]);
+            if (alpha>=beta) break;
+
+            //score = max then if alpha greater than beta IS A REPLACEMENT for:     if score not in range. except its fial soft so it will return that out of bounds score
+        }
+        return score;
+    }
+
+
+    /* Motivation: you dont have to explore a branch, if you know that the opponent will never pick a move that leads there.
+     *
+     * alpha is maximizing players best
+     * beta is minimizing players best
+     *
+     *
+     *
+     * My millionth attempt to understand alpha-beta
+     * alpha and beta are like each sides max, which represents the minimum that each side is assured to get,
+     * assuming the other side picks the worst possible moves for them.
+     * one sides alpha becomes the others beta? the worst im assured is the best your assured
+     *
+     *
+     *
+     *
+     */
+
+
 //     //search
 //     // struct Searcher {
 //     //     move best_at_root;

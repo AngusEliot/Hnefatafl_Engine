@@ -8,20 +8,18 @@ namespace pext{
 	using u64 = unsigned long long;
 	std::array<board,123904> PEXT_H_TABLE;
 	std::array<board,123904> PEXT_V_TABLE;
-	static board gen_board_combo(const bool direction, const int square,const u64 combonum){
+	static board gen_board_combo(const bool direction, const int square,const u64 combonum) {
 		const board mask{(direction==HORIZONTAL?PEXT_H_MASKS[square]:PEXT_V_MASKS[square])};
 		board c{};
 		c.high=_pdep_u64(combonum>>_popcnt64(mask.low),mask.high);
 		c.low=_pdep_u64(combonum,mask.low);
 		return c;
-
 		//((square < 64) ? c.high : c.low) |= piecemasks[square]; //FIXME
 	}
 
 	static u64 gen_pext_index(board combo,board mask){ //generalised for both horizontal and vertical
 	    u64 ind{_pext_u64(combo.low,mask.low)};
 	    ind|= (_pext_u64(combo.high,mask.high)<<_popcnt64(mask.low));
-
 	    return ind;
 	}
 
@@ -48,10 +46,10 @@ namespace pext{
 	}
 
 	void init_pext_tables() {
-		for (int square{0};square<121;square++){
+		for (int square{0};square<121;square++) {
 			//for each square there are 1024 combinations (2^10)
 			//store combo at: table[square*1024 + pextindex]
-			for (int combonum{0};combonum<1024;combonum++){
+			for (int combonum{0};combonum<1024;combonum++) {
 				const board h_combo{gen_board_combo(HORIZONTAL,square,combonum)};
 				PEXT_H_TABLE[1024*square + combonum]= single_piece_moves(h_combo,square,HORIZONTAL);
 				const board v_combo{gen_board_combo(VERTICAL,square,combonum)};
